@@ -17,7 +17,6 @@
 <body>
   <div class="cursor" id="cursor" aria-hidden="true"></div>
 
-  <!-- ===== Header ===== -->
   <header class="header" id="header">
     <div class="shell nav">
       <a href="#top" class="nav__logo" data-cursor aria-label="RIM BEL">
@@ -29,6 +28,15 @@
         <a class="nav__link" data-cursor href="#works">Работы</a>
         <a class="nav__link" data-cursor href="#clients">Заказчики</a>
         <a class="nav__link" data-cursor href="#contacts">Контакты</a>
+        <div class="nav__mobile">
+          <a href="tel:+375296500181" class="nav__mobile-phone" data-cursor>+375 (29) 650-01-81</a>
+          <button class="btn btn--solid" data-open-modal data-cursor>Заказать звонок</button>
+          <div class="nav__mobile-social">
+            <a href="https://www.instagram.com/natyani.rim.bel/" target="_blank" rel="noopener" aria-label="Instagram"><img src="images/instagram.svg" alt="Instagram"></a>
+            <a href="viber://chat?number=+375292322954" aria-label="Viber"><img src="images/viber.svg" alt="Viber"></a>
+            <a href="https://vk.com/remontimontazh" target="_blank" rel="noopener" aria-label="VK"><img src="images/vk.svg" alt="VK"></a>
+          </div>
+        </div>
       </nav>
       <a href="tel:+375296500181" class="nav__phone" data-cursor>+375 (29) 650-01-81</a>
       <button class="btn btn--ghost nav__cta" data-magnetic data-cursor data-open-modal>Бесплатный замер</button>
@@ -36,7 +44,6 @@
     </div>
   </header>
 
-  <!-- ===== Hero ===== -->
   <section class="hero" id="top">
     <div class="hero__bg" aria-hidden="true"></div>
     <span class="hero__watermark" data-parallax-slow aria-hidden="true">MMVIII&nbsp;·&nbsp;MMVIII&nbsp;·&nbsp;MMVIII&nbsp;·&nbsp;MMVIII</span>
@@ -74,7 +81,6 @@
     </div>
   </section>
 
-  <!-- ===== Marquee ===== -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee__track" id="marquee">
       <span>Натяжные потолки в Гомеле&nbsp;<i>✦</i>&nbsp;RIM·BEL&nbsp;<i>✦</i>&nbsp;с MMVIII&nbsp;<i>✦</i>&nbsp;матовые · сатиновые · тканевые&nbsp;<i>✦</i>&nbsp;световые и парящие линии&nbsp;<i>✦</i>&nbsp;</span>
@@ -82,7 +88,6 @@
     </div>
   </div>
 
-  <!-- ===== Манифест RIM ===== -->
   <section class="section manifesto" id="about">
     <div class="shell manifesto__grid">
       <span class="roman reveal" data-rv>I</span>
@@ -102,7 +107,6 @@
     </div>
   </section>
 
-  <!-- ===== Услуги / виды ===== -->
   <section class="section section--stone" id="services">
     <div class="shell">
       <div class="section-head reveal" data-rv>
@@ -151,14 +155,13 @@
     </div>
   </section>
 
-  <!-- ===== Калькулятор / заявка ===== -->
   <section class="section calc" id="calc">
     <div class="shell calc__grid">
       <div class="calc__intro reveal" data-rv>
         <span class="roman">III</span>
         <span class="eyebrow">Предварительный расчёт</span>
         <h2 class="h2 split">Соберите свой потолок</h2>
-        <p class="lede">Укажите параметры — покажем ориентировочную сумму и сформируем заявку. <strong>Владимир</strong> рассчитает точную цену и перезвонит.</p>
+        <p class="lede">Укажите параметры — покажем ориентировочную сумму и сформируем заявку. Рассчитаем точную цену и перезвоним.</p>
         <ul class="calc__benefits">
           <li>Замер и консультация — бесплатно</li>
           <li>Точная цена фиксируется и не меняется после замера</li>
@@ -221,7 +224,6 @@
     </div>
   </section>
 
-  <!-- ===== Почему мы ===== -->
   <section class="section" id="why">
     <div class="shell">
       <div class="section-head reveal" data-rv>
@@ -244,7 +246,6 @@
     </div>
   </section>
 
-  <!-- ===== Работы — горизонтальная pinned-галерея ===== -->
   <section class="works" id="works">
     <div class="works__viewport">
       <div class="works__track" id="worksTrack">
@@ -264,7 +265,6 @@
     </div>
   </section>
 
-  <!-- ===== Заказчики ===== -->
   <section class="section clients" id="clients">
     <div class="shell">
       <div class="section-head reveal" data-rv>
@@ -287,7 +287,6 @@
     </div>
   </section>
 
-  <!-- ===== Этапы ===== -->
   <section class="section section--ink" id="steps">
     <div class="shell">
       <div class="section-head section-head--light reveal" data-rv>
@@ -304,7 +303,6 @@
     </div>
   </section>
 
-  <!-- ===== Отзывы ===== -->
   <section class="section" id="reviews">
     <div class="shell">
       <div class="section-head reveal" data-rv>
@@ -329,7 +327,6 @@
     </div>
   </section>
 
-  <!-- ===== Слив воды ===== -->
   <section class="section rescue" id="rescue">
     <div class="shell rescue__inner glass reveal" data-rv>
       <div>
@@ -341,7 +338,6 @@
     </div>
   </section>
 
-  <!-- ===== Footer ===== -->
   <footer class="footer" id="contacts">
     <div class="shell footer__grid">
       <div class="footer__brand">
@@ -380,7 +376,6 @@
     </div>
   </footer>
 
-  <!-- ===== Модалка ===== -->
   <div class="modal" id="modal" aria-hidden="true">
     <div class="modal__backdrop" data-close-modal></div>
     <div class="modal__box glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -403,7 +398,6 @@
     </div>
   </div>
 
-  <!-- libs -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/main.js"></script>

@@ -1,7 +1,4 @@
-/* ============================================================
-   RIM·BEL — motion (GSAP/ScrollTrigger) + калькулятор.
-   Всё с graceful-фолбэком: без библиотек контент остаётся виден.
-   ============================================================ */
+
 (function () {
   'use strict';
 
@@ -14,10 +11,8 @@
     const hasGSAP = !!(window.gsap && window.ScrollTrigger);
     if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
 
-    /* --- Hero: построчный reveal заголовка --- */
     requestAnimationFrame(() => document.body.classList.add('is-ready'));
 
-    /* --- Якорные ссылки (нативный плавный переход) --- */
     document.querySelectorAll('a[href^="#"]').forEach((a) => {
       a.addEventListener('click', (e) => {
         const id = a.getAttribute('href');
@@ -29,31 +24,27 @@
       });
     });
 
-    /* --- Липкая шапка --- */
     const header = document.getElementById('header');
     const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    /* --- Мобильное меню --- */
     const burger = document.getElementById('burger');
     const menu = document.getElementById('navMenu');
     if (burger && menu) {
-      burger.addEventListener('click', () => {
-        const open = menu.classList.toggle('is-open');
+      const setMenu = (open) => {
+        menu.classList.toggle('is-open', open);
         burger.classList.toggle('is-open', open);
         burger.setAttribute('aria-expanded', String(open));
-      });
-      menu.querySelectorAll('a').forEach((a) =>
-        a.addEventListener('click', () => {
-          menu.classList.remove('is-open');
-          burger.classList.remove('is-open');
-          burger.setAttribute('aria-expanded', 'false');
-        })
+        document.body.classList.toggle('nav-open', open);
+      };
+      burger.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+
+      menu.querySelectorAll('a, .btn').forEach((el) =>
+        el.addEventListener('click', () => setMenu(false))
       );
     }
 
-    /* ============ Split заголовков на слова ============ */
     const splitWords = (el) => {
       const nodes = Array.from(el.childNodes);
       el.innerHTML = '';
@@ -77,9 +68,8 @@
     };
     document.querySelectorAll('.split').forEach(splitWords);
 
-    /* ============ GSAP-анимации ============ */
     if (hasGSAP && !reduceMotion) {
-      // reveal слов в заголовках
+
       document.querySelectorAll('.split').forEach((el) => {
         const words = el.querySelectorAll('.w');
         if (!words.length) return;
@@ -90,14 +80,12 @@
         });
       });
 
-      // параллакс hero
       const img = document.querySelector('[data-parallax]');
       if (img) gsap.to(img, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-      // римские цифры MMVIII (2008) едут горизонтально, пока скроллишь hero
+
       const wm = document.querySelector('[data-parallax-slow]');
       if (wm) gsap.fromTo(wm, { xPercent: 6 }, { xPercent: -48, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
 
-      // горизонтальная pinned-галерея «Наши работы»
       const works = document.getElementById('works');
       const track = document.getElementById('worksTrack');
       const vp = works && works.querySelector('.works__viewport');
@@ -114,12 +102,10 @@
         });
       }
 
-      // пересчёт после загрузки шрифтов/картинок
       window.addEventListener('load', () => ScrollTrigger.refresh());
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
 
-    /* --- Reveal [data-rv] (работает и без GSAP) --- */
     const rv = document.querySelectorAll('[data-rv]');
     if (reduceMotion || !('IntersectionObserver' in window)) {
       rv.forEach((e) => e.classList.add('is-visible'));
@@ -138,7 +124,6 @@
       rv.forEach((e) => io.observe(e));
     }
 
-    /* --- Count-up --- */
     const counters = document.querySelectorAll('[data-count]');
     const animateCount = (el) => {
       const target = parseFloat(el.getAttribute('data-count'));
@@ -159,7 +144,6 @@
       counters.forEach((c) => cio.observe(c));
     } else counters.forEach((c) => (c.textContent = c.getAttribute('data-count')));
 
-    /* ============ Marquee с ускорением от скролла ============ */
     const mq = document.getElementById('marquee');
     if (mq && !reduceMotion) {
       let x = 0, half = mq.scrollWidth / 2, last = performance.now();
@@ -179,7 +163,6 @@
       requestAnimationFrame(step);
     }
 
-    /* ============ Кастомный курсор + magnetic ============ */
     const cursor = document.getElementById('cursor');
     if (cursor && finePointer && !reduceMotion) {
       let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
@@ -205,7 +188,6 @@
       });
     }
 
-    /* ============ Модалка ============ */
     const modal = document.getElementById('modal');
     const openModal = () => {
       modal.classList.add('is-open');
@@ -221,7 +203,6 @@
     document.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', closeModal));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
 
-    /* ============ Маска телефона ============ */
     const formatPhone = (v) => {
       let d = v.replace(/\D/g, '');
       if (d.startsWith('375')) d = d.slice(3);
@@ -242,9 +223,8 @@
       });
     });
 
-    /* ============ Калькулятор ============ */
     const form = document.getElementById('calcForm');
-    const LAMP_PRICE = 25, CURTAIN_PRICE = 30; // условно, руб/шт
+    const LAMP_PRICE = 25, CURTAIN_PRICE = 30;
     const fmt = (n) => new Intl.NumberFormat('ru-RU').format(Math.round(n)) + ' руб';
 
     const readForm = () => {
@@ -292,7 +272,7 @@
       'Карнизы:     ' + fmt(d.sCurtains),
       'ИТОГО ≈      ' + fmt(d.total),
       '',
-      'Цена предварительная. Точная — после бесплатного замера. Перезвонит Владимир.',
+      'Цена предварительная. Точная — после бесплатного замера. Мы перезвоним.',
     ].join('\r\n');
 
     const validate = (d) => {
@@ -315,7 +295,7 @@
       a.download = 'Заявка_RIM-BEL_' + new Date().toISOString().slice(0, 10) + '.txt';
       document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
-      setMsg('Файл заявки сохранён. Отправьте его Владимиру в Viber или на почту.', true);
+      setMsg('Файл заявки сохранён. Отправьте его нам в Viber или на почту.', true);
     });
 
     document.getElementById('sendMail').addEventListener('click', () => {
@@ -328,7 +308,6 @@
       setMsg('Открываем почтовый клиент с заполненной заявкой…', true);
     });
 
-    /* --- Модальная форма --- */
     const modalForm = document.getElementById('modalForm');
     if (modalForm) {
       modalForm.addEventListener('submit', (e) => {
